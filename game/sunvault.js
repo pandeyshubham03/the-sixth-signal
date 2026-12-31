@@ -1,0 +1,50 @@
+const sunvault=`AJ The inheritance|You inherit a desert stall, 24 coins and an unpaid water bill. What goes into your ledger?|Count stock and record the debt|Price the jars individually|Request a signed receipt|List only cash sales
+PT Spoilage|While you check the [stock/jars/receipt/sales], dates soften in the sun. What gives them shade?|Test a shared awning with the potter|Stack crates as a roof|Invite the neighbours to shift stalls|Cover them with price labels
+CI Bargain|A buyer wants three jars for the price of two. What is your counteroffer?|Quote a bundle price and promise delivery|Explain the single jar price|Offer free packing today|Let him name any price
+EK Salt|A traveller says the water tastes salty. What do you ask?|Hear her concern and identify the exact jar|Invite her into the shade|Request a second opinion on the taste|Ask why she chose us
+RS New levy|Imported water now costs twice as much. How do you adapt?|Test a local spring and revisit my cost assumptions|Switch to empty flasks|Ask a veteran to check my budget|Keep importing as before
+JA Scales|A chipped weight has shorted your buyers. How do you repay them?|Reweigh orders and refund each difference|Offer a standard refund|Count the affected orders|Replace the stone quietly
+TP Clay|Two potters propose different lids. How do you get a leakproof jar?|Run a joint fitting trial|Invite both on rotating shifts|Try wax on one jar|Buy the nearest lid
+IC Auction|The last water permit goes on sale today. How do you bid?|Register early and state a spending limit|Reserve a place in line|Ask the caller to explain terms|Send a cousin with no limit
+KE The apprentice|An apprentice says the auctioneer secretly bids against buyers. What evidence do you seek?|Protect her identity and trace each bid|Inspect the bid book|Hear her full story privately|Name her in an accusation
+SR Outbid|You lose by one coin. What changes once you notice your frustration?|Check my pride and explore a lease|Review why I wanted the permit|Switch to the next auction|Chase the winner with cash
+JT The lease|A broker offers your stall first access to the only well. Which terms will you sign?|Negotiate a public share with other stalls|Protect drinking water first|Ask the elders to draft hours|Reserve all mornings for myself
+AK Shortfall|The tank lost 55 jars but the register shows 40. How do you locate the gap?|Compare draw times with tank marks|Count returned jars|Ask who saw an extra cart|Charge for fifteen extra jars
+PE Heat|Families cannot wait in the heat. How do you change the water queue?|Ask about their needs and test shaded time slots|Issue numbered stones|Hand out cool cloths|Close until evening
+SC Units|You quoted cups instead of jars. How will you avoid that mistake?|Own the mix-up and restate the offer in jars|Practise the units with my clerk|Post a conversion chart|Blame the market dialect
+IR Dunes|Sand has swallowed the trade road. What operation will you start?|Pilot a pack route that shifts with the dunes|Sponsor an exploratory cart|Switch to nearby customers|Hold everything in storage
+TJ Dues|One caravan driver owns no camel. How should the partners share the profit?|Agree on shares for labour and animals|Ask drivers to divide the coins|Guarantee a minimum wage|Pay animal owners only
+KA Disc|A trader offers a bronze disc that points to free water. How do you check it?|Compare its angles with two known wells|Ask the previous owner|Measure the spacing of its marks|Buy it for the legend
+EP Flash|Sunlight off the disc scares a camel and its handler. How do you help?|Ask what startled them and cover the disc|Give the handler a break|Test a cloth cargo hood|Push the caravan forward
+CS Dialect|One local word means both rent and gift. How do you negotiate?|Admit my limits and request a translation|Demonstrate with coins and dates|Check my vocabulary with a local|Repeat the word louder
+RI Gate|The caravan cannot fit through a canyon gate. How do sales continue?|Open a temporary market at the gate|Switch to smaller carts|Organise porters for every crate|Wait for a bigger gate
+PK Sun lock|At noon the disc throws three dots on a tower. Where is the door?|Test the dots against stone seams|Press the brightest dot|Study the builder’s notes|Buy a key from a bystander
+EC Garden|Behind the door a gardener tells you his harvest has halved. What do you say?|Hear his loss and repeat his concern clearly|Walk with him among the dry trees|Explain the market price of fruit|Tell him everyone has problems
+IT Channel|A dry channel runs under the bazaar. Who reopens it?|Lead a work party with lane captains|Hire a digger for one trial|Let builders appoint a foreman|Wait for the landowner
+RJ Deed|A deed grants one family underground rights. How do you redirect work?|Negotiate temporary access before digging|Move to public ground|Pause for a legal reading of the deed|Dig behind their backs
+CA Closures|Vendors must move during excavation. What do you put on the market wall?|Draw a scaled route with hours by lane|Name closed stalls in sequence|Post the measured closure lengths|Paint one cross
+KP Wet floor|Wet tracks end inside a dry warehouse. How do you explain them?|Test for a pipe beneath the floor|Ask the cleaner about wash times|Lift a loose tile|Accuse the owner of theft
+AS The estimate|You assumed zero leaks. What figure can you promise buyers?|Measure losses twice and state my range|Subtract yesterday’s loss|Invite a mason to question my guess|Promise full capacity
+TI Underground|Two crews dig towards one another. How will they meet?|Agree on a marker and inspect it myself|Introduce both foremen at lunch|Carry a lantern into the middle|Let them dig independently
+JE Orchard|An unlicensed pipe waters a widow’s orchard. What is fair?|Hear her case and propose a general hardship rule|Seek a recorded exception|Let her finish this harvest|Cut the supply without warning
+SR Orders|You promised more water than you can supply. What do you change?|Admit my forecast failed and offer instalments|Find where I became overconfident|Move orders to future dates|Take more advance payments
+CK Rumour|People say the blue pipe poisons dates. What notice goes up?|Separate known facts from pending tests|Announce a short sales pause|Request an independent sample|Repeat the claim as fact
+IP The harvest|The [pending test/sales pause/second sample/scare] delays trade. What will you do with cleared fruit?|Launch a trial drying batch|Reserve clean shelf space|Ask a cook for a new recipe|Leave it in the open
+AE Bread line|The bakery can feed 80 but 100 have registered. What do you count?|Check household sizes and ask about missed meals|Find duplicate entries|Listen to the last families in line|Estimate from stall rent
+TR Moon market|Heat empties the bazaar by day. How will you run a night market?|Agree on trial evening lanes with shopkeepers|Gather willing cooks|Move my own stall to evenings|Copy the largest store
+JS Credit|Your brother wants to skip his deposit. What do you decide?|Declare the relationship and use the same terms|Offer the standard plan|Step aside for the clerk|Erase the deposit
+KC Double seal|Two seals appear on the old bill. Which is valid?|Verify the register and explain both dates|Consult a retired clerk|Read both notices aloud|Choose the brighter stamp
+PI Currency|The token press breaks. How will night shoppers pay?|Launch a numbered paper trial with returns|Borrow clay counters|Handle manual sales personally|Postpone all trade
+EA Arrears|A vendor hides when creditors arrive. How do you discuss his debt?|Meet privately and review what he can afford|Offer him a quiet room|Total the invoices|Read his balance aloud
+RT Smoke|Lantern smoke fills the spice lane. How will you shift the market?|Relocate with the spice sellers to a courtyard|Move to another entrance|Gather vendors to redraw the layout|Leave lamps where they stand
+SJ Endorsement|A lender will cancel your debt for a public endorsement. How do you respond?|Name my interest and refuse the deal|Consider why the gift appeals|Ask the council about advertising rules|Trade my signature for forgiveness
+RA New spring|A spring doubles supply overnight. How do prices change?|Test lower prices against daily demand|Switch to smaller coins|Calculate a fixed price from costs|Keep drought prices
+JT Charter|Three clans claim the spring. Who votes on ownership?|Include residents and owners on equal terms|Give all paying customers a ballot|Invite a speaker from each clan|Give control to the richest clan
+CP Ration|How do you show the [council/customers/speakers/owner] what a daily ration means?|Demonstrate one household’s share with jars|Read the clause twice|Arrange measuring cups for a trial|Display the full scroll
+IK Ink|An amendment changes the limit just before the vote. How do you intervene?|Pause the vote and compare signed copies|Collect every draft myself|Ask who handled the ink|Let the vote decide the text
+ES Confession|A scribe changed the limit for her sick father. How do you react?|Check my anger and hear her privately|Offer her a seat near him|Pause before replying|Scold her in the square
+AR Clinic|The clinic uses ten jars most days but sometimes twenty. What reserve works?|Use peak demand and adjust weekly|Use last week’s average|Change it with each arrival|Guess a round number
+TJ Cistern|The spring lock needs two keys. Who holds them?|Pair a trader and a resident under public rules|Rotate among volunteers|Use a court deposit|Keep both in my stall
+PC Overflow|A spill covers the market stairs. What fix do you propose?|Sketch a drain to the gardens and test the slope|Put a trough below the stairs|Describe the spill to a builder|Tell people to step around it
+KI Accounts|Your inherited debt may be paid already. What would prove it?|Trace numbered receipts and file a correction|Ask the former bookkeeper|Take the ledger to court|Assume trade profits cancelled it
+SE Legacy|A child asks what wealth means now. What will you leave behind?|Explain my change of heart and fund a public well|Teach my trade in a small workshop|Give families cooperative shares|Leave the shop to my family`

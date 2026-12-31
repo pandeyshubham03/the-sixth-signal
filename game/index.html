@@ -1,0 +1,20 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The Sixth Signal • Choose your expedition</title><script src="host.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#133653,#051326 65%);color:#faf7ed;font:16px/1.5 system-ui;min-height:100svh}main{max-width:1530px;margin:auto;padding:4vh 4vw}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#b5cfe1;font-size:13px}header{border-bottom:1px solid #ffffff24;padding-bottom:22px}b,small{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:#ffdc9a}header b{color:white}i{color:#ffda96;font:28px Georgia;vertical-align:middle;margin-right:10px}h1{font:normal clamp(40px,5vw,82px)/1 Georgia;margin:5vh 0 12px;letter-spacing:-.04em}p{margin:0;color:#b1cadc}section{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:4vh 0 22px}a{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:19px;min-height:clamp(395px,53vh,650px);border-radius:16px;overflow:hidden;text-decoration:none;color:white;box-shadow:0 12px 35px #03132666;outline:1px solid #ffffff35;transition:.25s}a:hover,a:focus-visible{outline:2px solid #ffdc9a;transform:translateY(-5px)}a:before{position:absolute;content:'';inset:0;background:linear-gradient(0deg,#031326 0%,#031326eb 30%,transparent 78%);z-index:-1}img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}span{position:absolute;top:16px;left:16px;background:#04182bc9;padding:5px 11px;border-radius:20px;font-size:12px}h2{font:normal clamp(26px,2.4vw,40px) Georgia;margin:6px 0 9px}a p{color:#edf4fc;font-size:14px;min-height:110px}em{font:600 14px system-ui;border-top:1px solid #ffffff40;padding-top:13px;color:#93ecdc;margin-top:12px}em:after{content:'→';float:right}footer{flex-wrap:wrap}@media(max-width:1100px){section{grid-template-columns:repeat(3,1fr)}a p{min-height:85px}}@media(max-width:740px){section{grid-template-columns:1fr}a{min-height:295px}a p{min-height:0;max-width:400px}header b{font-size:10px;letter-spacing:1px}header{font-size:11px}h1{margin-top:28px}a:before{background:linear-gradient(0deg,#031326,#031326ba 44%,transparent 95%)}}
+</style><main><header><b><i>✧</i>The Competency Lab</b>The Sixth Signal</header>
+<h1>Choose your expedition</h1><p>Race the peaks, trade in the dunes or break a time loop. Which story will you step into?</p>
+<section id=cards></section><footer>50 decisions per expedition &nbsp; · &nbsp; 4 endings per world <div>Progress saves separately on this browser.</div></footer><div id=older></div></main>
+<script src=worlds.js></script><script>
+function list(){document.querySelector('#cards').innerHTML=worlds.map(([name,type,desc],i)=>{
+let n=0,m=0;try{let s=i?'-v9-'+name:'';n=JSON.parse(localStorage.getItem('glasswake-GW5-P1'+s))?.path?.length||0;m=JSON.parse(localStorage.getItem('glasswake-2'+s))?.length||0}catch{}
+return `<a href="play.html?world=${i}"><img src="cover${i}.webp" alt=""><span>0${i+1}</span><small>${type}</small><h2>${name}</h2><p>${desc}</p><em>${n===50?'View results':n?'Resume · '+n+'/50':m?'Story · '+m+'/50':'Explore'}</em></a>`
+}).join('')}
+try{
+ const old=worlds.slice(1).map(([name],i)=>{
+ const n=JSON.parse(localStorage.getItem('glasswake-GW5-P1-'+name))?.path?.length||0,m=JSON.parse(localStorage.getItem('glasswake-2-'+name))?.length||0
+ return n||m?'<a style="display:inline-block;min-height:0;padding:10px 16px;margin:12px 12px 0 0" href="classic.html?world='+(i+1)+'">'+name+' · Original rescue</a>':''
+ }).join('')
+ if(old)document.getElementById('older').innerHTML='<p style="margin-top:22px">Earlier rescue saves</p>'+old
+}catch{}
+window.onpageshow=list;list()
+</script></html>
