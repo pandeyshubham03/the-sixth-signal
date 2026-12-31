@@ -7,7 +7,7 @@
 <script src=worlds.js></script><script>
 function list(){document.querySelector('#cards').innerHTML=worlds.map(([name,type,desc],i)=>{
 let n=0,m=0;try{let s=i?'-v9-'+name:'';n=JSON.parse(localStorage.getItem('glasswake-GW5-P1'+s))?.path?.length||0;m=JSON.parse(localStorage.getItem('glasswake-2'+s))?.length||0}catch{}
-return `<a href="play.html?world=${i}"><img src="cover${i}.webp" alt=""><span>0${i+1}</span><small>${type}</small><h2>${name}</h2><p>${desc}</p><em>${n===50?'View results':n?'Resume · '+n+'/50':m?'Story · '+m+'/50':'Explore'}</em></a>`
+return `<a href="play.html?world=${i}"><img src="panorama-${["dbf4","accb","1cd4","5871","83e4"][i]}.webp" alt=""><span>0${i+1}</span><small>${type}</small><h2>${name}</h2><p>${desc}</p><em>${n===50?'View results':n?'Resume · '+n+'/50':m?'Story · '+m+'/50':'Explore'}</em></a>`
 }).join('')}
 try{
  const old=worlds.slice(1).map(([name],i)=>{

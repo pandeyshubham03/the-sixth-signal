@@ -86,7 +86,8 @@ function save(){try{localStorage.setItem(scored?pilotKey:storeKey,JSON.stringify
 function start(){playing=true;save();pop.close();render()}
 function reset(){if(scored)session=newRun();else legacy=[];path=scored?session.path:legacy;save();playing=false;pop.close();render()}
 function pick(k){if(!playing||lock||pop.open||path.length>=50)return;lock=true;path.push(ordered(path.length)[k]);save();render();setTimeout(()=>lock=false,280)}
-function render(){if(land)return trailRender();
+function render(){drawAdventure();if(typeof dressScene==='function')dressScene()}
+function drawAdventure(){if(land)return trailRender();
  const s=calc(path),i=path.length,last=s.log.at(-1)
  pic=playing?s.pic:4;stage(i,pic,playing&&i<50?next(path,s):null);window.scrollTo(0,0)
  $('foot').innerHTML=playing?'<span class=tag>◆ '+(i<50?acts[Math.floor(i/10)]:"Glasswake")+'</span><div class=bars><span>⚓ Trust '+s.trust+'</span><span>◇ Supplies '+s.gear+'</span><span>✦ Clues '+s.clues+'</span></div><span>'+(saved?'Saved locally':'Session only')+'</span>':'<span>Chapter I &nbsp; / &nbsp; Aetheria</span><span>50 decisions · 4 endings</span>'
