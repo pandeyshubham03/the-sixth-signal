@@ -82,10 +82,10 @@ const skills=['Self-awareness','Communication','Critical thinking','Emotional in
 
 const cues=['7541','1540','5721','7182','2314','7541','5671','7542','7158','7512','7582','9340','7542','8758','5642','0315','1507','8297','4652','7642','8672','9246','3543','1504','8584','0958','7824','7545','4287','6412','7582','7818','1528','3587','9501','7565','7588','1920','1594','7641','2858','2514','8913','8195','7511','3546','3959','7503','1243','9560']
 let path=session.path,playing=false,saved=true,lock=false,pic=4
-function save(){try{localStorage.setItem(scored?pilotKey:storeKey,JSON.stringify(scored?session:path));saved=true}catch{saved=false}}
-function start(){playing=true;save();pop.close();render()}
-function reset(){if(scored)session=newRun();else legacy=[];path=scored?session.path:legacy;save();playing=false;pop.close();render()}
-function pick(k){if(!playing||lock||pop.open||path.length>=50)return;lock=true;path.push(ordered(path.length)[k]);save();render();setTimeout(()=>lock=false,280)}
+function save(){try{localStorage.setItem(pilotKey,JSON.stringify(session));saved=true}catch{saved=false}}
+function start(){playing=true;save();pop.close();render();if(path.length===50)panel("Report")}
+function reset(){session=newRun();path=session.path;save();playing=false;pop.close();render()}
+function pick(k){if(!playing||lock||pop.open||path.length>=50)return;lock=true;path.push(ordered(path.length)[k]);save();render();setTimeout(()=>lock=false,280);if(path.length===50)panel("Report")}
 function render(){drawAdventure();if(typeof dressScene==='function')dressScene()}
 function drawAdventure(){if(land)return trailRender();
  const s=calc(path),i=path.length,last=s.log.at(-1)
@@ -105,7 +105,7 @@ function panel(type){if(land)return trailPanel(type);
  if(type==='Echo')txt='<p>'+(!playing?'Listen for two calls. Decide which one to follow.':i===50?'Read the log to see your route.':hints[Math.floor(i/10)])+'</p>'
  if(type==='Log')txt=fragments()+'<small>Inventory</small><p>'+s.bag.join(' · ')+'</p><hr>'+s.log.map((e,k)=>'<div class=journal><b>'+(k+1)+' · '+e.title+'</b><span>'+e.label+(e.method?' · '+e.method:'')+'</span>'+e.effect+'</div>').reverse().join('')+(i?'':'Your first entry will appear after you set sail.')
  if(type==='Menu')txt=gallery()+'<p>Choose with A–D, 1–4 or a tap. Escape closes this window. Return on this browser to resume. No time limit.</p><div class=actions><button onclick="playing=false;pop.close();render()">Title screen</button><button onclick="panel(\'Restart\')">Restart</button></div>'
- if(type==='Restart')txt='<p>Erase this '+(scored?'scored':'story')+' voyage and return to the start? Your other mode will be kept.</p><button class=gold onclick="reset()">Start over</button>'
+ if(type==='Restart')txt='<p>Erase your progress and results for this adventure and start again?</p><button class=gold onclick="reset()">Start over</button>'
  if(type==='Report')txt=scored?assessmentHTML():report(s)
  pop.innerHTML='<div class=row><h3>'+({Log:'Captain’s log',Echo:'Echo’s hint',Map:'Voyage chart',Receiver:'The sixth signal',Report:scored?'Competency report':'Voyage reflection'}[type]||type)+'</h3><button onclick="pop.close()">Close</button></div>'+txt;if(!pop.open)pop.showModal();pop.scrollTop=0
 }

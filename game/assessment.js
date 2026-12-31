@@ -9,11 +9,12 @@ function shuffle(){
  return a
 }
 function newRun(){return {path:[],orders:Array.from({length:50},shuffle)}}
-let session=loadRun(pilotKey),legacy=loadRun('glasswake-2'+suffix),scored=true
+const scored=true
+let session=loadRun(pilotKey)
 if(!valid(session?.path)||!Array.isArray(session.orders)||session.orders.length!==50||!session.orders.every(a=>valid(a)&&a.length===4&&new Set(a).size===4))session=newRun()
-if(!valid(legacy))legacy=[]
-function switchRun(flag){scored=flag;path=flag?session.path:legacy;playing=false;pop.close();render()}
-function ordered(i){return scored?session.orders[i]:[0,1,2,3]}
+
+
+function ordered(i){return session.orders[i]}
 function entry(p,j){if(land)return trailEntry(p,j);
  const id=String(p.length+1).padStart(2,'0')+'-'+(p.length?ABC[p.at(-1)]:'X')+'-'+ABC[j]
  let base=rubric.actions[id],alt=base[0]?id+'@'+ABC[p[base[0]-1]]:''
@@ -40,10 +41,10 @@ function actionButtons(i,r){
  }).join('')
 }
 function home(i){
- const label=i===50?(scored?'View my results':'View ending'):i?'Resume · '+i+'/50':scored?'Start scored voyage':'Begin story'
+ const label=i===50?'View my results':i?'Resume · '+i+'/50':'Begin Your Adventure'
  return `<div id=intro><div class=tag>THE COMPETENCY LAB &nbsp; / &nbsp; CHAPTER I</div><h1>Glasswake</h1><p class=narr>Seventeen years after your father vanished, a sinking ferry sends a distress call in his voice.</p>
- <div class=modes><button aria-pressed="${scored}" onclick="switchRun(true)">Scored pilot</button><button aria-pressed="${!scored}" onclick="switchRun(false)">Story only${legacy.length?' · '+legacy.length+'/50':''}</button></div>
- <p class=brief>${scored?'Choose both the action and how you carry it out. After 50 decisions you’ll get a ten-skill report. These experimental ratings are for reflection only.':'Play without numerical scores. Earlier Glasswake saves continue here.'} Each mode saves separately in this browser.</p>
+
+ <p class=brief>Your choices shape the story and your competency report. Complete 50 decisions to see your scores across ten skills and download your PDF. These ratings are for personal reflection.</p>
  <div class=actions><button class=gold onclick="start()">${label} →</button><button onclick="panel('Map')">Explore map</button></div></div>`
 }
 const practice={
@@ -68,7 +69,7 @@ function skillPanel(r){
  <details class=evidence><summary>See all 10 choices</summary>${r.evidence.map(d=>`<section><small>${d.step} · ${d.scene} · ${d.primary?'Primary':'Secondary'} · ${d.points}/4</small><br><b>${d.indicator}</b><br>${d.display}. ${d.action} — ${land?d.effect:d.method}</section>`).join('')}</details></div></details>`
 }
 function assessmentHTML(){
- const a=assess(path);if(!a)return '<p>Complete a scored voyage first.</p>'
+ const a=assess(path);if(!a)return '<p>Complete all 50 decisions to see your report.</p>'
  const v=voyageView(a)
  return `<article class=results><small>THE COMPETENCY LAB · ${W[0].toUpperCase()} · ${rubric.version}</small>
  <div class=heroScore><div><small>SIGNATURE PROFILE</small><h2>${v.title}</h2>${endings[typeof saga!=="undefined"&&land?4-choice(path,49):path[49]]} · 50 decisions</div><div class=dial style="--value:${a.average}%"><div>${a.average.toFixed(2)}<small>OUT OF 100</small></div></div></div>

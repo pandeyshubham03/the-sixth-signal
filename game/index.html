@@ -6,13 +6,13 @@
 <section id=cards></section><footer>50 decisions per expedition &nbsp; · &nbsp; 4 endings per world <div>Progress saves separately on this browser.</div></footer><div id=older></div></main>
 <script src=worlds.js></script><script>
 function list(){document.querySelector('#cards').innerHTML=worlds.map(([name,type,desc],i)=>{
-let n=0,m=0;try{let s=i?'-v9-'+name:'';n=JSON.parse(localStorage.getItem('glasswake-GW5-P1'+s))?.path?.length||0;m=JSON.parse(localStorage.getItem('glasswake-2'+s))?.length||0}catch{}
-return `<a href="play.html?world=${i}"><img src="panorama-${["dbf4","accb","1cd4","5871","83e4"][i]}.webp" alt=""><span>0${i+1}</span><small>${type}</small><h2>${name}</h2><p>${desc}</p><em>${n===50?'View results':n?'Resume · '+n+'/50':m?'Story · '+m+'/50':'Explore'}</em></a>`
+let n=0;try{let s=i?'-v9-'+name:'';n=JSON.parse(localStorage.getItem('glasswake-GW5-P1'+s))?.path?.length||0}catch{}
+return `<a href="play.html?world=${i}"><img src="panorama-${["dbf4","accb","1cd4","5871","83e4"][i]}.webp" alt=""><span>0${i+1}</span><small>${type}</small><h2>${name}</h2><p>${desc}</p><em>${n===50?'View results':n?'Resume · '+n+'/50':'Explore'}</em></a>`
 }).join('')}
 try{
  const old=worlds.slice(1).map(([name],i)=>{
- const n=JSON.parse(localStorage.getItem('glasswake-GW5-P1-'+name))?.path?.length||0,m=JSON.parse(localStorage.getItem('glasswake-2-'+name))?.length||0
- return n||m?'<a style="display:inline-block;min-height:0;padding:10px 16px;margin:12px 12px 0 0" href="classic.html?world='+(i+1)+'">'+name+' · Original rescue</a>':''
+ const n=JSON.parse(localStorage.getItem('glasswake-GW5-P1-'+name))?.path?.length||0
+ return n?'<a style="display:inline-block;min-height:0;padding:10px 16px;margin:12px 12px 0 0" href="classic.html?world='+(i+1)+'">'+name+' · Original rescue</a>':''
  }).join('')
  if(old)document.getElementById('older').innerHTML='<p style="margin-top:22px">Earlier rescue saves</p>'+old
 }catch{}
