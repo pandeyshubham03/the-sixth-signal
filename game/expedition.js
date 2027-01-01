@@ -3387,11 +3387,10 @@ function dressScene(){
  const i=path.length,area=$('scene'),act=region===0?i>=20&&i<30:region===4?i>=40:i>=25
  const id=panoramas[+(playing&&act)]
  const hero=document.createElement('img')
- hero.src='panorama-'+id+'.webp';hero.className='landscape';hero.alt=''
+ hero.src=playing?'art/'+region+(i>=50?4:i?filmShots[region][i-1][0][0]:0)+'.webp':'panorama-'+id+'.webp';hero.className='landscape';hero.alt=''
  area.prepend(hero)
  area.classList.toggle('detail',playing&&i<50)
- if(!playing)return
- if(i>=50){paintRoute(area,{art:routePicture(path)});return}
+ if(!playing||i>=50)return
  const content=decisionCopy(path)
  paintRoute(area,content)
  if(i){
