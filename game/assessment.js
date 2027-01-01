@@ -24,7 +24,7 @@ function entry(p,j){if(land)return trailEntry(p,j);
 }
 function assess(p){
  if(p.length!==50||!scored)return null
- const decisions=p.map((j,i)=>({...entry(p.slice(0,i),j),step:i+1,scene:land?trailNode(p.slice(0,i)).name:scenes[node(p.slice(0,i))][1],display:ABC[ordered(i).indexOf(j)]}))
+ const decisions=p.map((j,i)=>({...entry(p.slice(0,i),j),...(typeof decisionCopy==="function"?{action:decisionCopy(p.slice(0,i),false).moves[j].title}:{}),step:i+1,scene:land?trailNode(p.slice(0,i)).name:scenes[node(p.slice(0,i))][1],display:ABC[ordered(i).indexOf(j)]}))
  const ratings=Object.entries(rubric.skills).map(([code,name])=>{
  const evidence=decisions.filter(d=>d.pc===code||d.sc===code).map(d=>({...d,primary:d.pc===code,points:d.pc===code?d.pp:d.sp,indicator:d.pc===code?d.pi:d.si}))
  const group=b=>evidence.filter(d=>d.primary===b)

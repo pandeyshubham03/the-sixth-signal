@@ -3392,6 +3392,11 @@ function dressScene(){
  area.classList.toggle('detail',playing&&i<50)
  if(!playing||i>=50)return
  const content=decisionCopy(path)
+ paintRoute(area,content)
+ if(i){
+   const bridge=document.querySelector('#play .link')
+   if(bridge)bridge.textContent=(content.memory?content.memory+'  ':'')+'Last move · '+decisionCopy(path.slice(0,-1),false).moves[path.at(-1)].title
+ }
  const narr=document.querySelector('#play .narr')
  narr.replaceChildren()
  for(const para of content.paragraphs){
@@ -3437,7 +3442,7 @@ function paragraphsFor(s){
  for(let n=2;n<lines.length;n++)if(Math.abs(lines.slice(0,n).join(' ').length-s.length*.5)<Math.abs(lines.slice(0,cut).join(' ').length-s.length*.5))cut=n
  return [lines.slice(0,cut).join(' '),lines.slice(cut).join(' ')]
 }
-function decisionCopy(p){
+function coreCopy(p){
  const i=p.length,[scene,...details]=adventure[i],[opening,...plans]=chapters[i]
  const d=land?trailNode(p):next(p,calc(p))
  if(!land&&!i)return {paragraphs:scene.split('~'),question:'What will you do next?',moves:firstMoves.map((title,j)=>({title,body:details[j]}))}
@@ -3448,18 +3453,18 @@ function decisionCopy(p){
    const branch=(forks[i]||route[i].q.includes('['))?d.q.slice(0,pos).trim():''
    const lead=({2:{1:'The market gates swing open as your first day in the desert begins.',21:'At noon, three bright dots appear on the tower wall.',24:'A rider claims the ground beneath the market belongs to his family.',50:'The last caravan of the season rolls out at sunset.'},3:{1:'Three notes cut through the roar of the waterfall. Iri grabs your sleeve before you can step off the bridge.',38:'The children want to know how many birds remain.'},4:{4:'A violin plays four notes in the next compartment.'}}[region]?.[i+1])??(leadIns[region][i+1]||'')
    const tail=lastBeat[i]
-   const before=[memoryLine(i).trim(),branch,lead].filter(Boolean).join(' ')
+   const before=[memoryLine(i,p).trim(),lead||branch].filter(Boolean).join(' ')
    paragraphs=paragraphsFor([before,scene].filter(Boolean).join(' '));paragraphs.push(tail)
  }else{
    const person=t=>t.replace(/\bDad’s/g,'your father’s').replace(/\bDad\b/g,'your father').replace(/\bmy\b/g,'your').replace(/\bI am\b/g,'you are').replace(/\bI\b/g,'you').replace(/\bour\b/g,'your').replace(/\bwe\b/g,'you').replace(/\bme\b/g,'you').replace(/\bus\b/g,'your crew').replace(/you’m upstairs/g,'I’m upstairs').replace(/you was/g,'you were').replace(/\bMy /g,'Your ').replace(/\bWe /g,'You ').replace(/\bOur /g,'Your ').replace(/(^|[.!?] )your /g,'$1Your ').replace(/(^|[.!?] )you /g,'$1You ')
-   question=person(d.ask)
+   question=person(d.ask).replace(/\bmine\b/g,"yours").replace(/\bours\b/g,"yours")
    const tail=person(d[2].trim())
    const rescue=['You bring the speedboat alongside the broken rail. A girl named Nami reaches through the spray.','Your flare turns the water red. Two fishing boats answer from opposite sides of the wreck.','You and Echo follow the pulse under the hull. A brass glint appears just beyond the drone’s light.','You answer the ferry radio. A girl named Nami whispers that she can hear you through a pipe.']
    paragraphs=paragraphsFor([i===1?rescue[p[0]]:opening,scene].filter(Boolean).join(' '))
    paragraphs.push([lastBeat[i],tail].filter(Boolean).join(' '))
  }
  const custom=askByWorld[region][i+1]
- if(custom)question=Array.isArray(custom)?custom[p[0]]:custom
+ if(custom&&(land||i===1))question=Array.isArray(custom)?custom[p[0]]:custom
  const moves=[0,1,2,3].map(j=>{
   if(land){
    const a=d.actions[j],slot=4-a.pp
@@ -3472,7 +3477,7 @@ function decisionCopy(p){
   const action=i===1?rescuePlans[p[0]][j]+' '+details[j]:details[j]
   return {title:mark+(i===1||d.memory?.j===j?d[3+j].split('~')[0]:sailing[i][j]),body:action+' '+how}
  })
- return {question,paragraphs,moves}
+ return {question,paragraphs,moves,memory:d.memory?.note}
 }
 const look=document.createElement('style')
 look.textContent=`

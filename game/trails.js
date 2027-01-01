@@ -35,9 +35,9 @@ const route=land?[null,skyreach,sunvault,verdant,frostline][region].split('\n').
 }):[]
 function trailPlaces(){return saga.stages}
 function choice(p,i){return route[i].actions[p[i]].pp}
-function memoryLine(i){
+function memoryLine(i,p=path){
  if(!i||i%10)return ''
- const [k,...lines]=saga.memory[i/10-1];return lines[4-choice(path,k)]+'. '
+ const [k,...lines]=saga.memory[i/10-1];return lines[4-choice(p,k)]+'. '
 }
 function trailNode(p){
  let i=p.length,d=route[i];if(!d)return null
@@ -86,10 +86,10 @@ function trailPanel(type){
  title=W[0]+' · Route'
  txt=trailPlaces().map((place,j)=>'<div class="journal"><small>'+(j<act||i===50?'✓ Reached':j===act?'Current stage':'Ahead')+' · '+(10*j+1)+' to '+(10*j+10)+'</small><h3>'+place+'</h3>'+saga.hints[j]+'</div>').join('')
  }
- if(type==='Log')txt=path.map((j,k)=>'<div class=journal><b>'+(k+1)+' · '+trailNode(path.slice(0,k)).name+'</b><span>'+trailNode(path.slice(0,k)).actions[j].action+'</span>'+trailNode(path.slice(0,k)).q+'</div>').reverse().join('')||'Make your first move to start a log.'
+ if(type==='Log')txt=path.map((j,k)=>'<div class=journal><b>'+(k+1)+' · '+trailNode(path.slice(0,k)).name+'</b><span>'+decisionCopy(path.slice(0,k),false).moves[j].title+'</span>'+decisionCopy(path.slice(0,k),false).question+'</div>').reverse().join('')||'Make your first move to start a log.'
  if(type==='Echo'){title='Hint';txt='<p>'+saga.hints[act]+'</p>'}
  if(type==='Menu')txt='<p>Use A to D, keys 1 to 4 or tap a choice. This expedition saves separately.</p><button onclick="playing=false;pop.close();render()">Title screen</button> <button onclick="panel(\'Restart\')">Restart</button> <a href="index.html">Other worlds</a>'
- if(type==='Restart')txt='<p>Clear only this '+(scored?'scored':'story')+' run in '+W[0]+'?</p><button class=gold onclick="reset()">Start over</button>'
+ if(type==='Restart')txt='<p>Clear your progress in '+W[0]+'?</p><button class=gold onclick="reset()">Start over</button>'
  pop.innerHTML='<div class=row><h3>'+title+'</h3><button onclick="pop.close()">Close</button></div>'+txt;if(!pop.open)pop.showModal();pop.scrollTop=0
 }
 // Alternate scenes keyed to the previous choice. Each keeps this stop's two observations.

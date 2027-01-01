@@ -103,7 +103,7 @@ function panel(type){if(land)return trailPanel(type);
  if(type==='Map')txt=chart(s)
  if(type==='Receiver')txt='<div id=radio>'+tuner()+'</div>'
  if(type==='Echo')txt='<p>'+(!playing?'Listen for two calls. Decide which one to follow.':i===50?'Read the log to see your route.':hints[Math.floor(i/10)])+'</p>'
- if(type==='Log')txt=fragments()+'<small>Inventory</small><p>'+s.bag.join(' · ')+'</p><hr>'+s.log.map((e,k)=>'<div class=journal><b>'+(k+1)+' · '+e.title+'</b><span>'+e.label+(e.method?' · '+e.method:'')+'</span>'+e.effect+'</div>').reverse().join('')+(i?'':'Your first entry will appear after you set sail.')
+ if(type==='Log')txt=fragments()+'<small>Inventory</small><p>'+s.bag.join(' · ')+'</p><hr>'+s.log.map((e,k)=>'<div class=journal><b>'+(k+1)+' · '+e.title+'</b><span>'+(typeof decisionCopy==='function'?decisionCopy(path.slice(0,k),false).moves[path[k]].title:e.label)+(e.method?' · '+e.method:'')+'</span>'+e.effect+'</div>').reverse().join('')+(i?'':'Your first entry will appear after you set sail.')
  if(type==='Menu')txt=gallery()+'<p>Choose with A–D, 1–4 or a tap. Escape closes this window. Return on this browser to resume. No time limit.</p><div class=actions><button onclick="playing=false;pop.close();render()">Title screen</button><button onclick="panel(\'Restart\')">Restart</button></div>'
  if(type==='Restart')txt='<p>Erase your progress and results for this adventure and start again?</p><button class=gold onclick="reset()">Start over</button>'
  if(type==='Report')txt=scored?assessmentHTML():report(s)
