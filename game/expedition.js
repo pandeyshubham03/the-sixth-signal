@@ -3390,7 +3390,8 @@ function dressScene(){
  hero.src='panorama-'+id+'.webp';hero.className='landscape';hero.alt=''
  area.prepend(hero)
  area.classList.toggle('detail',playing&&i<50)
- if(!playing||i>=50)return
+ if(!playing)return
+ if(i>=50){paintRoute(area,{art:routePicture(path)});return}
  const content=decisionCopy(path)
  paintRoute(area,content)
  if(i){

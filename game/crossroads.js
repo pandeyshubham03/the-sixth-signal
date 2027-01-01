@@ -10438,99 +10438,214 @@ function landFrame(p){
    for(let k=0;k<i;k++)seen.add(panels.get(prev.slice(0,k))[+prev[k]])
    const rank=k=>Math.abs((k<16?k*3.2:k-16+Math.floor((k-16)/6)*3)-i)*.6+((k+i*11)%5)
    const available=Array.from({length:52},(_,k)=>k).filter(k=>!seen.has(k)).sort((a,b)=>rank(a)-rank(b))
-   for(const site of siteRows[i]){
+   for(const site of (siteRows[i]||[0,1,2,3])){
      const pick=available.find(k=>sitePools[site].includes(k))??available[0]
-     taken.push(pick);available.splice(available.indexOf(pick),1)
+     taken.push(pick??52);available.splice(available.indexOf(pick),1)
    }
    panels.set(prev,taken)
   }
   chosen=panels.get(prev)[b]
   prev+=b
  }
+ if(chosen===52)return ['panorama-'+panoramas[1],1,0]
  return chosen<16?['land'+region,4,chosen]:['path'+region,6,chosen-16]
 }
 function routePicture(p){
  if(!p.length)return {site:-1,id:'panorama-'+panoramas[0]}
- const site=siteRows[p.length-1][forkIndex(p)]
+ const site=p.length===50?forkIndex(p):siteRows[p.length-1][forkIndex(p)]
  const panel=land?landFrame(p):tile(artFor(p))
  return {site,panel,id:panel.join('/')+':'+site}
 }
-function routeLandscape(site,step){
- const [far,mid,ink,light,accent]=[
- ['#8bcde4','#307f9e','#0c3753','#ebffff','#ffbd57'],
- ['#c4dff9','#6288bc','#18335c','#f6ffff','#ff744b'],
- ['#ffcf85','#ca6c4e','#582945','#fff5be','#46e3cb'],
- ['#92dbb4','#218478','#073d45','#e8ffe5','#ffb755'],
- ['#94dfec','#446cb1','#182753','#eaffff','#6affd6']
- ][region]
- const path=(d,c,extra='')=>'<path d="'+d+'" fill="'+c+'" '+extra+'/>'
- const line=(d,c,w=3)=>path(d,'none','stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"')
- const circ=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
- const box=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
- const repeat=(n,fn)=>Array.from({length:n},(_,k)=>fn(k)).join('')
- const item=(x,y,s,html)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+html+'</g>'
- const rnd=(k)=>Math.abs(Math.sin(k*153.83+step*36.2+site*48.4)*4245)%1
- const peak=(x,y,w,c)=>path('M'+(x-w)+' 355L'+x+' '+y+'l'+w+' '+(355-y)+'Z',c)+path('M'+x+' '+y+'l'+w+' '+(355-y)+'h-'+(w*.82)+'Z',ink,'opacity=".35"')+path('M'+x+' '+y+'l'+(w*.32)+' '+((355-y)*.32)+'l-'+(w*.29)+' -17 -12 22 -4 -26 -'+(w*.3)+' 25Z',light)
- const pine=path('M0 -108l-23 42h11l-23 37h15L-46 0H46L20 -29h15L12 -66h11Z',ink)+path('M0 -108l-23 42 20 -12 -9 14 26 -12Z',light)
- const tent=path('M-85 0L0 -93 88 0Z',accent)+path('M0 -93L88 0H30Z',mid)+path('M-34 0L0 -68 16 0Z',ink)+line('M0 -90v-40',ink)+path('M0 -130l47 11 -47 11Z',accent)
- const boat=path('M-97 0H88L54 26H-60Z',ink)+path('M-65 -5L0 -127V-5Z',light)+path('M9 -109L66 -5H9Z',accent)+line('M4 0V-133',ink,5)
- const cabin=box(-73,-63,146,65,ink)+path('M-94 -62L-52 -96H54L94 -62Z',mid)+line('M-93 -64H93',light,5)+repeat(5,k=>box(-62+k*27,-50,17,25,k===2?accent:light))
- const tree=path('M-7 0L-1 -100 6 -30 45 -62 12 -23 12 0Z',ink)+repeat(7,k=>circ(35*Math.cos(k),-86+23*Math.sin(k),28, k%2?mid:ink))
- const tower=path('M-28 0L-16 -152H16L28 0Z',light)+path('M-23 -53L23 -72V-100L-21 -83Z',accent)+box(-25,-156,50,37,ink)+box(-18,-150,36,19,accent)+path('M-33 -155L0 -180 33 -155Z',ink)+line('M-1 -183v-15',ink)
- const flagPost=line('M0 0V-195',ink,7)+path('M0 -192Q37 -213 98 -179L53 -170 86 -143Q43 -173 0 -143Z',accent)+line('M2 -183L31 -188',light,3)+path('M-53 0L-13 -26 45 0Z',light)
- const train=box(-142,-70,280,66,ink)+box(-142,-72,280,7,light)+box(-142,-18,280,5,accent)+repeat(9,k=>box(-133+k*30,-59,19,28,k%3?light:accent))+repeat(6,k=>circ(-113+k*44,0,10,ink))
- const dome=box(-70,-74,140,74,mid)+path('M-61 -74Q-68 -116 0 -153Q68 -116 61 -74Z',accent)+line('M0 -148V-170',light)+repeat(3,k=>path('M'+(-57+k*44)+' 0v-39q13 -31 26 0v39Z',ink))
- let a='<svg xmlns="http://www.w3.org/2000/svg" class="routeArt" viewBox="0 0 700 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="haze" x2="0" y2="1"><stop stop-color="'+ink+'"/><stop offset=".65" stop-color="'+far+'"/><stop offset="1" stop-color="'+light+'"/></linearGradient></defs>'+box(0,0,700,400,'url(#haze)')
- const deep=region===0&&step>=20&&step<=29
- a+=circ(310+160*rnd(1),110+40*rnd(2),48,light)+repeat(12,k=>line('M'+Math.floor(660*rnd(14+k))+' '+Math.floor(74+130*rnd(k+63))+'h'+(38+110*rnd(k+93)),light+'60',2+6*rnd(k)))
- if(region===1||region===4)a+=repeat(6,k=>peak(138*k,96+rnd(k+41)*138,130,mid))
- if(region===2)a+=repeat(4,k=>path('M-10 '+(199+k*40)+'Q'+(100+420*rnd(k))+' '+(345-k*45)+' 710 '+(161+k*56)+'V400H-10Z',[far,mid,accent,ink][k]))
- if(region===3)a+=repeat(12,k=>item(65*k,296,rnd(k)+.74,tree))+path('M221 200L172 389H337L281 200Z',far)+repeat(8,k=>line('M'+(225+k*7)+' 206l'+(k*8-35)+' 171',light,3))
- if(!region||region===4)a+=box(0,260,700,140,mid)+repeat(74,k=>line('M'+680*rnd(k)+' '+(263+133*rnd(k+123))+'h'+(6+65*rnd(k+44)),k%3?light+'99':ink+'77',1+k%3))
- if(region===1||region===4)a+=repeat(10,k=>item(72*k,345,.35+rnd(k),pine))
- if(deep)a+=box(0,0,700,400,'#005d88b5')+repeat(16,k=>circ(650*rnd(k),370*rnd(k+8),2+k%6,light+'80'))
- const x=285+100*rnd(81)
- if(region===1&&step===1)a+=repeat(3,k=>item(112+k*174,280+k*14,.45+k*.13,flagPost))
- if(site===0){
-  if(!region)a+=item(x,288,1.24,deep?path('M-90 0Q-62 -66 35 -54L88 -32 90 0Z',ink)+repeat(4,k=>circ(-40+30*k,-24,10,accent)):boat)
-  if(region===1)a+=line('M0 90L700 195',ink,5)+item(x,90+x*.15,1.07,line('M0 0v40',ink,8)+box(-70,40,140,96,accent)+box(-62,53,124,46,ink)+repeat(3,k=>box(-56+k*40,58,33,33,far)))
-  if(region===2)a+=repeat(3,k=>item(145+k*144,313+k*9,.65+k*.2,tent))
-  if(region===3)a+=line('M0 122Q300 374 700 112M0 181Q300 433 700 171',ink,8)+repeat(20,k=>line('M'+k*35+' '+(122+241*(k/20)*(1-k/20)*2)+'v60',ink,3))
-  if(region===4)a+=item(x,310,1.6,train)+line('M0 327H700',light,5)
- }else if(site===1){
-  a+=path('M0 290L550 240 700 325V400H0Z',ink)+path('M116 297L417 253 538 334 198 393Z',light)+line('M205 316l44 13 62 -41 39 20 56 -28',mid,5)
-  a+=item(x+76,228,1,circ(0,0,101,ink)+circ(0,0,93,accent)+circ(0,0,85,ink)+repeat(24,k=>'<g transform="rotate('+k*15+')">'+line('M0 -78v'+(k%3?8:19),light,3)+'</g>')+'<g transform="rotate('+(step*47)+')">'+path('M-13 0L0 -70 13 0 0 63Z',light)+path('M-13 0L0 -70 13 0Z',accent)+'</g>'+circ(0,0,8,mid))
- }else if(site===2){
-  a+=repeat(3,k=>item(140+k*172,341-20*rnd(k),.82+.36*rnd(k+3),[cabin,tent,dome,tent,cabin][region]))
-  a+=line('M0 87Q302 223 700 96',ink,3)+repeat(13,k=>path('M'+k*54+' '+(87+270*(k/13)*(1-k/13))+'l32 6 -14 34Z',k%2?accent:light))
- }else{
-  a+=path('M0 365L140 292 276 310 362 265 600 324 700 255V400H0Z',ink)
-  a+=item(x,310,1.13,region===1?flagPost:region===2?dome:region===3?tree+item(0,-93,.58,cabin):region===4?cabin+item(15,-96,.6,flagPost):tower)
-  if(region!==1)a+=path('M'+x+' 148L700 65V170Z',light+'77')
+// Full-bleed edition. Keep atlas cells isolated before interpolation, even on retina screens.
+const atlasLoads=new Map()
+function loadSheet(src){
+ if(!atlasLoads.has(src)){
+  const img=new Image()
+  img.decoding='async'
+  img.src=src
+  atlasLoads.set(src,img.decode().then(()=>img).catch(()=>{atlasLoads.delete(src);return null}))
  }
- a+=path('M0 343L121 379 255 353 490 389 700 349V410H0Z',ink)
- return a+'</svg>'
+ return atlasLoads.get(src)
+}
+function sourceOf([name]){
+ return name+(/^(land|path|act|panorama)/.test(name)?'.webp':'.png')
+}
+// Restore ink contours at source size before enlarging. Interpolate along the
+// lower-contrast diagonal at edges so slanted outlines don't turn into stairs.
+// Smooth tones along contours and compress the width of soft ink boundaries.
+function refineInk(data,w,h){
+ const rgb=data.slice(),lum=new Uint8Array(w*h)
+ for(let i=0;i<lum.length;i++)lum[i]=(rgb[i*4]*3+rgb[i*4+1]*6+rgb[i*4+2])*.1
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+  const i=y*w+x,mid=lum[i],u=lum[i-w],d=lum[i+w],l=lum[i-1],r=lum[i+1]
+  const dx=r-l,dy=d-u
+  const slope=dx*dx+dy*dy
+  let t=Math.abs(dx)>2.4*Math.abs(dy)?w:Math.abs(dy)>2.4*Math.abs(dx)?1:dx*dy>0?w-1:w+1
+  const strength=Math.min(.46,slope/6800)
+  const soft=.28*Math.max(0,1-Math.abs(lum[i-t]-lum[i+t])/78)
+  for(let k=i*4;k<i*4+3;k++){
+   const a=rgb[k],b=(rgb[k-4]+rgb[k+4]+rgb[k-4*w]+rgb[k+4*w])*.25
+   data[k]=a+soft*(rgb[k-t*4]+rgb[k+t*4]-2*a)+strength*(a-b)*2.6
+  }
+ }
+}
+function inkPass(canvas,sharpen){
+ const w=canvas.width,h=canvas.height
+ const pixels=canvas.getContext('2d').getImageData(0,0,w,h).data
+ const luma=new Uint8Array(w*h)
+ for(let i=0;i<w*h;i++)luma[i]=(pixels[i*4]*3+pixels[i*4+1]*6+pixels[i*4+2])*.1
+ if(sharpen){
+  const orig=pixels.slice()
+  for(let i=w+1;i<w*(h-1)-1;i++){
+   let contrast=4*luma[i]-luma[i-1]-luma[i+1]-luma[i-w]-luma[i+w]
+   if(Math.abs(contrast)<14)continue
+   const gain=Math.max(-19,Math.min(19,contrast*.09))
+   for(let c=i*4;c<i*4+3;c++)pixels[c]=orig[c]+gain
+  }
+ }
+ const out=document.createElement('canvas')
+ out.width=w*2;out.height=h*2
+ const ctx=out.getContext('2d'),result=ctx.createImageData(w*2,h*2),dst=result.data
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const i=y*w+x,j=x+1<w?i+1:i,k=y+1<h?i+w:i,m=k+j-i
+  const a=Math.abs(luma[i]-luma[m]),b=Math.abs(luma[j]-luma[k])
+  const weight=.5+.43*(b-a)/(a+b+12)
+  const t=(y*4*w+2*x)*4,s=t+w*8
+  for(let c=0;c<3;c++){
+   const p=pixels[i*4+c],q=pixels[j*4+c],r=pixels[k*4+c],v=pixels[m*4+c]
+   dst[t+c]=p;dst[t+c+4]=(p+q)*.5;dst[s+c]=(p+r)*.5
+   dst[s+c+4]=((p+v)*weight+(q+r)*(1-weight))*.5
+  }
+  dst[t+3]=dst[t+7]=dst[s+3]=dst[s+7]=255
+ }
+ if(w<640)refineInk(dst,2*w,2*h)
+ ctx.putImageData(result,0,0)
+ return out
+}
+function fullFrame(img,[name,g,n]){
+ const w=img.naturalWidth/g,h=img.naturalHeight/g
+ const margin=Math.ceil(Math.min(w,h)*.022)
+ let base=document.createElement('canvas')
+ base.width=Math.floor(w)-2*margin;base.height=Math.floor(h)-2*margin
+ const ctx=base.getContext('2d',{willReadFrequently:true})
+ ctx.drawImage(img,Math.round(n%g*w)+margin,Math.round(Math.floor(n/g)*h)+margin,base.width,base.height,0,0,base.width,base.height)
+ const target=Math.min(1840,Math.max(1000,innerWidth*devicePixelRatio))
+ for(let i=0;i<3&&base.width<target&&base.width<1300;i++)base=inkPass(base,i===0)
+ base.className='fullScene'
+ return base
+}
+// Branch-specific foreground details at native display resolution.
+function edgeScenery(site,step){
+ let seed=(region+1)*131071+step*401+site*73
+ const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+ const dark=['#09283c','#102a47','#512238','#052e30','#101b41'][region]
+ const glow=['#ffbb62','#f85e39','#4ce3d9','#9dde60','#79ffe3'][region]
+ const brass='#ffc073'
+ let art=''
+ const line=(d,col,w)=>art+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"/>'
+ const shape=(d,col)=>art+='<path d="'+d+'" fill="'+col+'"/>'
+ const dot=(x,y,r,col)=>art+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'
+ for(let side=0;side<2;side++){
+  art+='<g transform="translate('+(side?1440:0)+' 0) scale('+(side?-1:1)+' 1)">'
+  const span=145+rand()*160,drop=115+rand()*145
+  const kind=(site+side*2)%4
+  if(region===3){
+   for(let j=0;j<3;j++){
+    let x=rand()*80,y=j===0?0:520,dx=span*(.55+rand()*.5),dy=(j===0?1:-1)*drop
+    line('M'+x+' '+y+' q0 '+dy*.7+' '+dx+' '+dy,dark,4)
+    for(let l=1;l<=10;l++){
+     let t=l/10,cx=x+dx*t*t,cy=y+dy*(1.4*t-.4*t*t),ang=rand()*45+(l%2?10:120)
+     art+='<g transform="translate('+cx+' '+cy+') rotate('+ang+') scale('+(1.6-t)+')">'
+     shape('M0 0Q-4 33 57 20Q35 -7 0 0',l%3?dark:'#125449')
+     line('M0 0Q20 14 50 19','#61b46a',1)
+     if(kind===1&&l%4===0)dot(0,0,6,brass)
+     art+='</g>'
+    }
+   }
+  }else if(kind===0||kind===3){
+   const cable='M-15 '+drop+' Q'+span*.55+' '+drop*.8+' '+span+' -15'
+   line(cable,dark,6);line(cable,brass,1)
+   for(let j=1;j<7;j++){
+    const t=j/8,x=-15*(1-t)**2+span*(1.1*t-.1*t*t),y=drop*(1-t)*(1+.6*t)-15*t*t
+    const len=22+rand()*43
+    art+='<g transform="translate('+x+' '+y+') rotate('+(-18+rand()*28)+')">'
+    if(region===4){
+     shape('M-7 0L0 '+len+' 9 -6Z','#bdf4ffbf')
+     shape('M0 0L0 '+len+' 9 -6Z','#5d96d5af')
+    }else if(kind===0){
+     shape('M-12 4L0 '+len+' 12 -5Z',j%2?glow:'#ffe4ac')
+     shape('M-12 4L0 '+len+' 0 0Z','#24092033')
+    }else{
+     line('M0 0V'+len,dark,2)
+     dot(0,len,12,'#ffd48644');dot(0,len,6,brass);dot(0,len,3,'#fffad3')
+    }
+    art+='</g>'
+   }
+  }else{
+   const bottom=330+rand()*100
+   if(region===0||region===2){
+    line('M0 '+bottom+' Q105 485 '+span+' 494',dark,9)
+    for(let j=0;j<3;j++){
+     const x=j*span/3,h=bottom+j*45+rand()*19
+     shape('M'+x+' '+h+'l20 -3 12 190h-29Z',dark)
+     line('M'+x+' '+h+'l20 -3 2 32',brass,3)
+     for(let k=1;k<=4;k++)line('M'+x+' '+(h+12+k*5)+'l23 1','#ab7451',3)
+    }
+   }else{
+    for(let j=0;j<8;j++){
+     const x=j*span/8,h=(1-j/9)*drop*(.65+rand()*.65)
+     for(let k=0;k<6;k++){
+      const y=510-h+h*k*.13,r=h*(.05+k*.021)
+      shape('M'+x+' '+y+'l'+r+' '+h*.26+' -'+r+' -8 -'+r+' 8Z',dark)
+      line('M'+x+' '+y+'l'+r*.7+' '+h*.17,'#c7eaff',2)
+     }
+    }
+   }
+  }
+  art+='</g>'
+ }
+ return '<svg viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">'+art+'</svg>'
 }
 function paintRoute(area,content){
  const {site,panel}=content.art
- if(site<0)return
+ area.querySelector('.vista')?.remove()
+ if(site<0){
+   if(land)for(const name of ['land','path'])loadSheet(name+region+'.webp')
+   else for(let k=0;k<4;k++)loadSheet(sourceOf(tile(artFor([k]))))
+   return
+ }
  const wrap=document.createElement('div')
- wrap.className='routeStage';wrap.title=siteNames[site]
- wrap.innerHTML=routeLandscape(site,path.length)+
- '<div class="storyPanel">'+shot(panel,50,1.06)+'</div>'
+ wrap.className='routeStage'
+ wrap.dataset.photo=panel.join('/')
+ wrap.dataset.transition=[region,path.length,site].join('-')
+ wrap.setAttribute('role','img')
+ wrap.setAttribute('aria-label',siteNames[site]+' · '+document.querySelector('main h2')?.textContent)
+ wrap.style.setProperty('--ratio',/^(path|land|storm)/.test(panel[0])?'1.5':'1.77778')
+ wrap.innerHTML=shot(panel,50,1.065).replaceAll('NaN%','50%')+edgeScenery(site,path.length)
  area.append(wrap)
+ area.querySelector('.landscape')?.remove()
+ loadSheet(sourceOf(panel)).then(img=>{
+  if(!img||!wrap.isConnected)return
+  try{wrap.firstElementChild.replaceWith(fullFrame(img,panel))}
+  catch(e){console.warn('Using full-size CSS frame',e)}
+ })
 }
 const stageStyle=document.createElement('style')
 stageStyle.textContent=`
-#scene.detail:has(.routeStage) .vista,#scene.detail:has(.routeStage) .landscape{display:none}
-.routeStage{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#10293b}
-.routeArt,.storyPanel{position:absolute;height:100%;top:0}
-.routeArt{left:0;width:53%}
-.storyPanel{right:0;width:56%;overflow:hidden;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%);background:#ffda83}
-.storyPanel .frame>div{width:max(102cqw,153cqh)!important;height:max(68cqw,102cqh)!important}
-.storyPanel .frame{inset:0 0 0 3px;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
-#scene.detail:has(.routeStage) .actor{z-index:1;left:0;width:min(18vw,29svh)}
-#scene.detail:has(.routeStage):after{z-index:2}
-@media(max-width:760px){.routeArt{width:60%}.storyPanel{width:55%}#scene.detail:has(.routeStage) .actor{width:22vw}}
+#scene.detail .vista,#scene.detail:has(.routeStage) .landscape{display:none}
+.routeStage,.routeStage svg,.fullScene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.routeStage{overflow:hidden;container-type:size;background:#0c2637}
+.routeStage .frame>div{width:max(100cqw,calc(100cqh * var(--ratio)))!important;height:max(100cqh,calc(100cqw / var(--ratio)))!important}
+.fullScene{object-fit:cover;object-position:50% 46%}
+.routeStage svg{opacity:.87}
+#scene.detail .actor{z-index:1;left:1%;width:min(16vw,26svh)}
+#scene.detail:after{z-index:2;background:linear-gradient(#031628d4,transparent 23%,transparent 80%,#061827)}
+#scene.detail,body:has(#play) #fx{height:clamp(300px,min(45vw,57svh),820px)}
+#screen main:has(#play){margin-top:calc(clamp(300px,min(45vw,57svh),820px) - 9px)}
+@media(max-width:840px){
+ #scene.detail,body:has(#play) #fx{height:clamp(235px,63vw,455px)}
+ #screen main:has(#play){margin-top:calc(clamp(235px,63vw,455px) - 8px)}
+ #scene.detail .actor{width:23vw}
+}
 `
 document.head.append(stageStyle)
