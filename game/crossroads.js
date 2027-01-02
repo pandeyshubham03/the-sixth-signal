@@ -10518,12 +10518,27 @@ function filmFrame(canvas,art,plates,portrait,objects){
   ctx.fillStyle=j%3?theme+'79':'#fff5c699';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
  }
 }
+// Standalone full-resolution paintings use the canonical action, never its shuffled display slot.
+const readyArt=new Map()
+function preparePaintings(step){
+ if(step>49)return
+ for(const key of readyArt.keys())if(Number(key.split('-')[1])<step-1)readyArt.delete(key)
+ for(let b=0;b<4;b++){
+  const id=[region,step,b].join('-')
+  if(!individualArt.has(id)||readyArt.has(id))continue
+  const pic=new Image()
+  pic.decoding='async'
+  pic.fetchPriority='low'
+  pic.src='frames/'+id+'.webp'
+  readyArt.set(id,pic)
+ }
+}
 function paintRoute(area,content){
  const a=content.art
  area.querySelector('.vista')?.remove()
  area.querySelector('.actor')?.remove()
  if(a.site<0){
-  for(const n of [0,5,'c','p'])reel(n).catch(()=>{})
+  preparePaintings(1)
   return
  }
  const slot=document.createElement('div')
@@ -10534,6 +10549,28 @@ function paintRoute(area,content){
  slot.dataset.scene=a.id
  area.append(slot)
  const loc=a.shot[0],alt=(loc+5)%10
+ if(individualArt.has(a.id)){
+  const pic=readyArt.get(a.id)||new Image()
+  pic.fetchPriority='high'
+  pic.className='painting'
+  pic.alt=slot.getAttribute('aria-label')
+  if(!pic.getAttribute('src'))pic.src='frames/'+a.id+'.webp'
+  pic.decode().then(()=>{
+   if(!slot.isConnected)return
+   slot.replaceChildren(pic)
+   area.querySelector('.landscape')?.remove()
+   preparePaintings(a.step+1)
+  }).catch(()=>{
+   if(!slot.isConnected)return
+   readyArt.delete(a.id)
+   const retry=new Image()
+   retry.className='painting';retry.alt=pic.alt
+   retry.onload=()=>slot.replaceChildren(retry)
+   retry.src='frames/'+a.id+'.webp?retry=1'
+  })
+  return
+ }
+ preparePaintings(a.step+1)
  const renderFilm=()=>Promise.all([reel(loc),reel(alt),reel('c'),reel('p')]).then(([base,next,cast,props])=>{
   if(!slot.isConnected)return
   const canvas=filmFrame.surface??=document.createElement('canvas')
@@ -10550,8 +10587,8 @@ function paintRoute(area,content){
 const stageStyle=document.createElement('style')
 stageStyle.textContent=`
 #scene.detail .vista,#scene.detail .actor{display:none}
-.film,.film canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.film canvas{object-fit:cover;object-position:50% 48%}
+.film,.film canvas,.film .painting{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.film canvas,.film .painting{object-fit:cover;object-position:50% 48%}
 #scene.detail:after{z-index:2;background:linear-gradient(#031628c9,transparent 23%,transparent 84%,#061827)}
 #scene.detail,body:has(#play) #fx{height:clamp(260px,41.66667vw,77svh)}
 #screen main:has(#play){margin-top:calc(clamp(260px,41.66667vw,77svh) - 8px)}
