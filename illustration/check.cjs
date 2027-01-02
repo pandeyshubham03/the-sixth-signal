@@ -1,0 +1,23 @@
+const fs = require('node:fs')
+const {createHash}=require('node:crypto')
+const path=require('node:path')
+const root=path.resolve(__dirname,'..','game')
+const jobs=[0,1,2,3].map(i=>fs.readFileSync(path.join(__dirname,'briefs-'+i+'.jsonl'),'utf8')).join('').trim().split('\n').map(line=>JSON.parse(line))
+const ids=new Set(jobs.map(x=>x.id))
+if(ids.size!==980||jobs.length!==980||jobs.some(j=>j.prompt.length<500||!j.prompt.includes('dilemma')))throw Error('Check briefs')
+const hashes=new Set()
+const entries=fs.readdirSync(path.join(root,'frames')).filter(f=>f.endsWith('.webp')).map(name=>{
+ const id=name.slice(0,-5)
+ const bytes=fs.readFileSync(path.join(root,'frames',name))
+ if(!ids.has(id)||bytes.toString('ascii',8,12)!=='WEBP')throw Error('Invalid '+name)
+ const hash=createHash('sha256').update(bytes).digest('hex')
+ if(hashes.has(hash))throw Error('Duplicate '+name)
+ hashes.add(hash)
+ return id
+}).sort()
+const code='const individualArt=new Set('+JSON.stringify(entries)+')\n'
+const manifest=path.join(root,'paintings.js')
+if(process.argv.includes('--write'))fs.writeFileSync(manifest,code)
+else if(fs.readFileSync(manifest,'utf8').replaceAll(', ',',')!==code)throw Error('Rebuild the manifest with --write')
+console.log(entries.length+' individual frames, '+(980-entries.length)+' remaining.')
+console.log(jobs.filter(j=>!entries.includes(j.id)).slice(0,20).map(j=>j.id).join(' '))
